@@ -1,0 +1,32 @@
+name: Verify Build 30 public integrity
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Stream the exact public APK anonymously and verify every byte
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,time,urllib.request
+          url="https://github.com/Wumbologist-1/recall-android-releases/releases/download/v0.7.0-beta.30/recall-0.7.0-first-impression-build30-e476f24-qa-arm64-x86_64.apk"
+          expected="ff41f4da4e088d6be11482cbc89b1aeee68bee5e7c09aefa8bc39ffba9081138"; size=568268917
+          headers={"User-Agent":"Ladimus-Anonymous-Release-Verification/1.0","Accept-Encoding":"identity"}
+          with urllib.request.urlopen(urllib.request.Request(url,headers=headers,method="HEAD"),timeout=60) as response:
+           assert response.status==200 and int(response.headers["Content-Length"])==size
+          began=time.monotonic();sha=hashlib.sha256();count=0
+          with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=90) as response:
+           assert response.status==200 and int(response.headers["Content-Length"])==size
+           assert response.geturl().startswith("https://")
+           while True:
+            block=response.read(1024*1024)
+            if not block:break
+            if count==0:assert block.startswith(b"PK\x03\x04")
+            count+=len(block);sha.update(block);assert count<=size
+          assert count==size and sha.hexdigest()==expected
+          receipt={"url":url,"bytes":count,"sha256":sha.hexdigest(),"checkedAt":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"httpStatus":200,"publicHeadStatus":200,"completeAnonymousStream":True,"authentication":False,"cookies":False,"payloadRequests":1,"storedApkCopies":0,"verificationMethod":"single-response-anonymous-stream","seconds":round(time.monotonic()-began,2)}
+          print("D015_RECEIPT_JSON="+json.dumps(receipt),flush=True)
+          PY
