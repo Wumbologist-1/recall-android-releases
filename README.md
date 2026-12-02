@@ -1,10 +1,12 @@
 # Recall, by Ladimus
 
-Official public Android beta. [Explore Recall](https://ladimus-portfolio.vercel.app/projects/recall) · [Build 30 release](https://github.com/Wumbologist-1/recall-android-releases/releases/tag/v0.7.0-beta.30)
+Official public Android beta. [Explore Recall](https://ladimus-portfolio.vercel.app/projects/recall) · [Download Build 31 (current Android beta)](https://github.com/Wumbologist-1/recall-android-releases/releases/tag/v0.7.0-beta.31)
 
 This repository distributes official binaries and release information only. Historical releases remain unchanged; availability does not imply safe downgrade.
 
-# Recall 0.7.0 · Build 30 — Public Android Beta
+## Build 30 (historical)
+
+The details below apply to [Build 30](https://github.com/Wumbologist-1/recall-android-releases/releases/tag/v0.7.0-beta.30) only. New testers should start with Build 31 above. Build 30 is not a verified downgrade path.
 
 Some things are too important to forget. Recall's first public beta introduces a compact memory list, secure thumbnails, evidence-based previews, clearer Settings and the official Emerald Memory Vault icon. Save notes, links and images; explore unified Search and optional on-device AI.
 
